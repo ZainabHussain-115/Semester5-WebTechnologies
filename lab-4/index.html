@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=S, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Products List</h1>
+    <div id="products"></div>
+
+    <script>
+      fetch("http://localhost:5000/api/products")
+        .then((response) => response.json())
+        .then((data) => {
+          let output = "";
+
+          data.forEach((product) => {
+            output += ` 
+                <div class="product">
+                    <h3>${product.name}</h3>
+                    <p>Price: PKR${product.price}</p>
+                    </div>`;
+          });
+          document.getElementById("products").innerHTML = output;
+        })
+        .catch((error) => {
+          console.log("Error:", error);
+        });
+    </script>
+  </body>
+</html>
