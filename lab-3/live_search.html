@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Search</title>
+  </head>
+  <body>
+    <h1>Product Search</h1>
+    <input id="inputsearch" placeholder="Search Products..." type="text"  oninput="searchProducts()"></input>
+
+    <ul id="productslist">
+        <li>Jam</li>
+        <li>Jam Biscuits</li>
+        <li>Chocolate</li>
+        <li>Chocobar</li>
+        <li>Chips</li>
+        <li>Snackers</li>
+        <li>Snickers</li>
+        <li>Bubble Gum</li>
+        <li>Juice</li>
+        <li>Nimko</li>
+    </ul>
+
+    <script>
+       
+         let products=document.querySelectorAll("#productslist li");
+        function searchProducts(){
+            let input=document.getElementById("inputsearch").value.toLowerCase();
+            
+            products.forEach(function(product){
+                let search=product.textContent.toLowerCase();
+
+                if (search.includes(input)){
+                    product.style.display="";
+                }
+                else{
+                    product.style.display="none";
+                }
+            });
+        }
+    </script>
+  </body>
+</html>

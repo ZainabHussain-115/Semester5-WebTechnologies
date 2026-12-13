@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Quantity Stepper</h1>
+    <button onclick="decreaseQuantity()">-</button>
+    <span id="quantity">1</span>
+    <button onclick="increaseQuantity()">+</button>
+
+    <script>
+      let quantity = 1;
+      let text = document.getElementById("quantity");
+
+      function decreaseQuantity() {
+        if (quantity > 1) {
+          quantity--;
+        }
+        text.textContent = quantity;
+      }
+      function increaseQuantity() {
+        quantity++;
+        text.textContent = quantity;
+      }
+    </script>
+  </body>
+</html>
