@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const Product = require("../models/Product");
+const Product = require("../server/models/Product");
 
 // GET: All Products
 router.get("/", async function (req, res) {

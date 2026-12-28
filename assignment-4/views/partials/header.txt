@@ -54,25 +54,25 @@
           >Collections</a
         >
         <a
-          href="#collections"
+          href="index.html#collections"
           class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Men</a
         >
-        <a href="#women" class="block border-b border-[#ddd3c5] py-5 text-lg"
+        <a href="index.html#women" class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Women</a
         >
-        <a href="#juniors" class="block border-b border-[#ddd3c5] py-5 text-lg"
+        <a href="index.html#juniors" class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Juniors</a
         >
         <a
-          href="../auth/login.html"
+          href="login.html"
           class="block border-b border-[#ddd3c5] py-5 text-lg"
         >
           Login
         </a>
 
         <a
-          href="../auth/register.html"
+          href="register.html"
           class="block border-b border-[#ddd3c5] py-5 text-lg"
         >
           Register
@@ -85,7 +85,7 @@
     </div>
 
     <a
-      href="..\homepagee\index.html"
+      href="index.html"
       class="no-underline text-[28px] font-bold tracking-[2px]"
     >
       OSENFITTERS
@@ -96,22 +96,22 @@
       aria-label="Main navigation"
     >
       <a
-        href="#collections"
+        href="index.html#collections"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >MEN</a
       >
       <a
-        href="#women"
+        href="index.html#women"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >WOMEN</a
       >
       <a
-        href="#juniors"
+        href="index.html#juniors"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >JUNIORS</a
       >
       <a
-        href="#collections"
+        href="index.html#collections"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >CATEGORIES</a
       >
@@ -138,7 +138,7 @@
       </a>
 
       <a
-        href="../auth/login.html"
+        href="login.html"
         class="no-underline text-[22px]"
         aria-label="Account"
       >
@@ -157,7 +157,7 @@
       </a>
 
       <a
-        href="../cart/cart.html"
+        href="cart.html"
         class="no-underline text-[22px] relative"
         aria-label="Shopping bag"
       >

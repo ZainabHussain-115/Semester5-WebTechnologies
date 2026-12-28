@@ -2,16 +2,18 @@
 async function loadComponents() {
   try {
     // Load Header
-    const headerResponse = await fetch("../components/header.txt");
+    const headerResponse = await fetch("../views/partials/header.txt");
     const headerHTML = await headerResponse.text();
 
-    document.getElementById("header-placeholder").innerHTML = headerHTML;
+    const header = document.getElementById("header-placeholder");
+    if (header) header.innerHTML = headerHTML;
 
     // Load Footer
-    const footerResponse = await fetch("../components/footer.txt");
+    const footerResponse = await fetch("../views/partials/footer.txt");
     const footerHTML = await footerResponse.text();
 
-    document.getElementById("footer-placeholder").innerHTML = footerHTML;
+    const footer = document.getElementById("footer-placeholder");
+    if (footer) footer.innerHTML = footerHTML;
 
     // Update Cart Count
     const cart = JSON.parse(sessionStorage.getItem("cart")) || [];

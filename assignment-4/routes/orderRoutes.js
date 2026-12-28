@@ -1,9 +1,9 @@
 const express = require("express");
 const router = express.Router();
 
-const Order = require("../models/Order");
-const Product = require("../models/Product");
-const authMiddleware = require("../middleware/authMiddleware");
+const Order = require("../server/models/Order");
+const Product = require("../server/models/Product");
+const authMiddleware = require("../server/middleware/authMiddleware");
 
 // POST: Place New Order
 router.post("/", authMiddleware, async function (req, res) {

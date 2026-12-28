@@ -94,56 +94,12 @@ The website allows users to browse products, view product details, add products 
 
 ## 5. Project Folder Structure
 
-```text
-assignment-4/
-│
-├── homepagee/
-│
-├── productdetails/
-│   ├── script.js
-│   └── detail.js
-│
-├── cart/
-│   └── cart.js
-│
-├── checkout/
-│   └── checkout.js
-│
-├── auth/
-│   ├── login.html
-│   ├── register.html
-│   └── auth.js
-│
-├── components/
-│   ├── header.txt
-│   ├── footer.txt
-│   └── components.js
-│
-├── server/
-│   ├── config/
-│   │   └── db.js
-│   │
-│   ├── middleware/
-│   │   └── authMiddleware.js
-│   │
-│   ├── models/
-│   │   ├── Product.js
-│   │   ├── User.js
-│   │   └── Order.js
-│   │
-│   ├── routes/
-│   │   ├── productRoutes.js
-│   │   ├── authRoutes.js
-│   │   └── orderRoutes.js
-│   │
-│   ├── seedProducts.js
-│   ├── server.js
-│   ├── package.json
-│   └── .env
-│
-├── README.md
-└── .gitignore
-```
+- `views/` - HTML pages, with the shared header and footer in `views/partials/`
+- `public/js/` - browser JavaScript
+- `public/images/` - images
+- `routes/` - API routes
+- `server/` - database config, auth middleware, models and seed script
+- `server.js` - starts the API
 
 ## 6. Database Design
 
@@ -358,7 +314,7 @@ Make sure your local MongoDB server is running.
 Run the following command from the server directory:
 
 ```bash
-node seedProducts.js
+node server/seedProducts.js
 ```
 
 This inserts the initial product data into MongoDB.

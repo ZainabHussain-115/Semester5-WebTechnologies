@@ -14,10 +14,10 @@
       <h3 class="font-bold text-lg mb-4">QUICK LINKS</h3>
       <ul class="space-y-3 text-sm">
         <li><a href="index.html" class="hover:underline">Home</a></li>
-        <li><a href="#women" class="hover:underline">Women</a></li>
-        <li><a href="#juniors" class="hover:underline">Juniors</a></li>
+        <li><a href="index.html#women" class="hover:underline">Women</a></li>
+        <li><a href="index.html#juniors" class="hover:underline">Juniors</a></li>
         <li>
-          <a href="#collections" class="hover:underline">Collections</a>
+          <a href="index.html#collections" class="hover:underline">Collections</a>
         </li>
       </ul>
     </div>

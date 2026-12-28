@@ -87,7 +87,7 @@ if (loginForm) {
 
       // Redirect to homepage
       setTimeout(function () {
-        window.location.href = "../homepagee/index.html";
+        window.location.href = "index.html";
       }, 1000);
     } catch (error) {
       message.textContent = error.message;
