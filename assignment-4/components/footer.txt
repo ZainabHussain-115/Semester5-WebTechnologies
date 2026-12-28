@@ -1,0 +1,54 @@
+<footer class="bg-[#263B39] text-[#F5C9DA] mt-12">
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 px-[8%] py-12"
+  >
+    <div>
+      <h2 class="text-2xl font-bold tracking-widest mb-4">OSENFITTERS</h2>
+      <p class="text-sm leading-6">
+        Discover your everyday style with our latest collections. Fashion made
+        simple, comfortable, and stylish.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-bold text-lg mb-4">QUICK LINKS</h3>
+      <ul class="space-y-3 text-sm">
+        <li><a href="index.html" class="hover:underline">Home</a></li>
+        <li><a href="#women" class="hover:underline">Women</a></li>
+        <li><a href="#juniors" class="hover:underline">Juniors</a></li>
+        <li>
+          <a href="#collections" class="hover:underline">Collections</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-bold text-lg mb-4">CUSTOMER SERVICE</h3>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#" class="hover:underline">Contact Us</a></li>
+        <li>
+          <a href="#" class="hover:underline">Shipping Information</a>
+        </li>
+        <li><a href="#" class="hover:underline">Returns & Exchanges</a></li>
+        <li><a href="#" class="hover:underline">FAQs</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-bold text-lg mb-4">STAY CONNECTED</h3>
+      <p class="text-sm leading-6 mb-4">
+        Stay updated with our latest collections and offers.
+      </p>
+      <a
+        href="mailto:info@osenfitters.com"
+        class="inline-block border border-[#F5C9DA] px-5 py-2 text-sm hover:bg-[#F5C9DA] hover:text-[#263B39] transition"
+      >
+        EMAIL US
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-[#F5C9DA]/30 text-center px-4 py-5 text-sm">
+    &copy; 2026 OSENFITTERS. All rights reserved.
+  </div>
+</footer>
