@@ -16,6 +16,13 @@
             <p>Quantity: <%= line.qty %></p>
             <p class="font-semibold">Line total: Rs. <%= line.total.toFixed(2) %></p>
           </div>
+          <form action="/cart/update/<%= line.product.id %>" method="POST" class="flex gap-2">
+            <input type="number" name="quantity" value="<%= line.qty %>" max="<%= Math.min(Q, line.product.stock) %>" class="w-20 border border-[#263B39] rounded px-2" />
+            <button type="submit" class="bg-[#263B39] text-white px-3 py-2 rounded">Update</button>
+          </form>
+          <form action="/cart/remove/<%= line.product.id %>" method="POST">
+            <button type="submit" class="text-red-700 underline">Remove</button>
+          </form>
         </div>
       <% }) %>
     </div>
@@ -28,6 +35,9 @@
       <% } %>
       <h2 class="text-2xl font-bold">Grand total: Rs. <%= total.toFixed(2) %></h2>
     </div>
+    <form action="/cart/clear" method="POST" class="mt-4">
+      <button type="submit" class="border border-[#263B39] px-6 py-2 rounded">Clear cart</button>
+    </form>
   <% } %>
 </main>
 <%- include("partials/footer") %>

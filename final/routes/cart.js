@@ -60,6 +60,22 @@ router.get("/", async (req, res) => {
     })
     .filter(Boolean);
 
+  // res.locals.flash is already filled for this request, so add messages to it directly
+  if (lines.length < cart.length) {
+    res.locals.flash.error.push(
+      "A product in your cart is no longer available and was removed",
+    );
+  }
+  if (
+    lines.some(
+      (line) =>
+        line.qty < cart.find((i) => i.productId === line.product.id).qty,
+    )
+  ) {
+    res.locals.flash.error.push(
+      "Some quantities were reduced to match the stock",
+    );
+  }
   lines = lines.filter((line) => line.qty > 0);
 
   req.session.cart = lines.map((line) => ({
@@ -79,6 +95,49 @@ router.get("/", async (req, res) => {
     needed: T - subtotal,
     Q,
   });
+});
+
+router.post("/update/:id", async (req, res) => {
+  const cart = req.session.cart || [];
+  const item = cart.find((i) => i.productId === req.params.id);
+  const qty = Number(req.body?.quantity);
+  if (!item) return res.redirect("/cart");
+
+  if (!Number.isInteger(qty)) {
+    req.flash("error", "Please enter a whole number");
+  } else if (qty <= 0) {
+    req.session.cart = cart.filter((i) => i !== item);
+    req.flash("success", "Item removed");
+  } else {
+    const product = await findProduct(item.productId);
+    // A deleted product is handled by GET /cart
+    if (!product) return res.redirect("/cart");
+    const limit = Math.min(Q, product.stock);
+    if (qty > limit) {
+      req.flash(
+        "error",
+        `You can have at most ${limit} of ${product.name} in your cart`,
+      );
+    } else {
+      item.qty = qty;
+      req.flash("success", "Cart updated");
+    }
+  }
+  res.redirect("/cart");
+});
+
+router.post("/remove/:id", (req, res) => {
+  req.session.cart = (req.session.cart || []).filter(
+    (i) => i.productId !== req.params.id,
+  );
+  req.flash("success", "Item removed");
+  res.redirect("/cart");
+});
+
+router.post("/clear", (req, res) => {
+  req.session.cart = [];
+  req.flash("success", "Cart cleared");
+  res.redirect("/cart");
 });
 
 module.exports = router;
