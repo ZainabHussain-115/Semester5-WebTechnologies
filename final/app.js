@@ -4,6 +4,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const session = require("express-session");
 const flash = require("connect-flash");
+const requestLogger = require("./middleware/requestLogger");
 const locals = require("./middleware/locals");
 
 const app = express();
@@ -15,6 +16,7 @@ app.set("views", path.join(__dirname, "views"));
 app.locals.cartCount = 0;
 app.locals.flash = { success: [], error: [] };
 
+app.use(requestLogger); // first, so that it times every request
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: false })); // reads HTML form data
 app.use(
