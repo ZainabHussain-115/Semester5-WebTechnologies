@@ -1,28 +1,8 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OsenFitters | Clothing Store</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-
-  <body
-    class="m-0 font-[Helvetica,Arial,sans-serif] text-[#111111] bg-[#F5C9DA]"
-  >
-    <div
-      class="bg-[#263B39] text-white text-center p-[10px] text-[14px] tracking-[1px]"
-    >
-      ORDERS &amp; NEW COLLECTIONS — DISCOVER YOUR STYLE
-    </div>
-
-    <section class="relative min-h-[600px] overflow-hidden" id="home">
-      <div id="header-placeholder"></div>
-
+<%- include("partials/header", { home: true }) %>
+    <section class="relative overflow-hidden" id="home">
       <img
         class="block w-full h-[500px] sm:h-[650px] lg:h-[750px] object-fill object-center"
-        src="../public/images/collections/Pastel Sky Fashion Portrait.png"
+        src="/images/collections/Pastel Sky Fashion Portrait.png"
         alt="Osenfitters collection"
       />
 
@@ -36,13 +16,15 @@
         </h1>
         <p class="text-[18px] my-[1em]">Discover your everyday style</p>
         <a
-          href="#women"
+          href="#shop"
           class="inline-block bg-[#263B39] text-[#F5C9DA] no-underline py-[14px] px-[35px] rounded-[30px] hover:bg-[#f060d3]"
         >
           SHOP NOW
         </a>
       </div>
     </section>
+
+    <span id="collections"></span>
     <h1
       id="women"
       class="text-center text-3xl font-bold mt-12 mb-6 text-[#263B39]"
@@ -53,10 +35,10 @@
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 p-4">
       <!-- Picnic Club -->
       <div class="relative w-full min-w-0">
-        <a href="picnicclub.html" class="block relative">
+        <a href="#shop" class="block relative">
           <img
             class="block w-full aspect-[3/4] object-cover hover:scale-110"
-            src="../public/images/collections/picnicclub.webp"
+            src="/images/collections/picnicclub.webp"
             alt="picnic club"
           />
           <span
@@ -69,10 +51,10 @@
 
       <!-- Endless Summer -->
       <div class="relative w-full min-w-0">
-        <a href="summer.html" class="block relative">
+        <a href="#shop" class="block relative">
           <img
             class="block w-full aspect-[3/4] object-cover hover:scale-110"
-            src="../public/images/collections/summer.webp"
+            src="/images/collections/summer.webp"
             alt="endless summer"
           />
           <span
@@ -85,10 +67,10 @@
 
       <!-- Office Basics -->
       <div class="relative w-full min-w-0">
-        <a href="office.html" class="block relative">
+        <a href="#shop" class="block relative">
           <img
             class="block w-full aspect-[3/4] object-cover hover:scale-110"
-            src="../public/images/collections/office.webp"
+            src="/images/collections/office.webp"
             alt="office basics"
           />
           <span
@@ -101,10 +83,10 @@
 
       <!-- Bari Eid -->
       <div class="relative w-full min-w-0">
-        <a href="barieid.html" class="block relative">
+        <a href="#shop" class="block relative">
           <img
             class="block w-full aspect-[3/4] object-cover hover:scale-110"
-            src="../public/images/collections/barieid.webp"
+            src="/images/collections/barieid.webp"
             alt="bari eid"
           />
           <span
@@ -117,10 +99,10 @@
 
       <!-- Basics -->
       <div class="relative w-full min-w-0">
-        <a href="basics.html" class="block relative">
+        <a href="#shop" class="block relative">
           <img
             class="block w-full aspect-[3/4] object-cover hover:scale-110"
-            src="../public/images/collections/basics.webp"
+            src="/images/collections/basics.webp"
             alt="basics"
           />
           <span
@@ -133,10 +115,10 @@
 
       <!-- Choti Eid -->
       <div class="relative w-full min-w-0">
-        <a href="chotieid.html" class="block relative">
+        <a href="#shop" class="block relative">
           <img
             class="block w-full aspect-[3/4] object-cover hover:scale-110"
-            src="../public/images/collections/chotieid.webp"
+            src="/images/collections/chotieid.webp"
             alt="choti eid"
           />
           <span
@@ -157,96 +139,90 @@
     </h1>
 
     <section
-      id="juniors"
       class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 p-4"
     >
       <div class="relative w-full min-w-0">
         <a
-          href="kidsparty.html"
+          href="#shop"
           class="z-10 absolute bottom-[10px] left-[10px] text-white font-semibold drop-shadow-md hover:text-[#263B39]"
         >
           Kids Party
         </a>
         <img
           class="block w-full aspect-[3/4] object-cover hover:scale-110 z-8 transition:transform"
-          src="../public/images/juniors/blackkid.webp"
+          src="/images/juniors/blackkid.webp"
           alt="Kids Party Juniors"
         />
       </div>
 
       <div class="relative w-full min-w-0">
         <a
-          href="summerkids.html"
+          href="#shop"
           class="z-10 absolute bottom-[10px] left-[10px] text-white font-semibold drop-shadow-md hover:text-[#263B39]"
         >
           Endless Summer Kids
         </a>
         <img
           class="block w-full aspect-[3/4] object-cover hover:scale-110 z-8 transition:transform"
-          src="../public/images/juniors/yellowkid.webp"
+          src="/images/juniors/yellowkid.webp"
           alt="Endless Summer Juniors"
         />
       </div>
 
       <div class="relative w-full min-w-0">
         <a
-          href="office.html"
+          href="#shop"
           class="z-10 absolute bottom-[10px] left-[10px] text-white font-semibold drop-shadow-md hover:text-[#263B39]"
         >
           Basics
         </a>
         <img
           class="block w-full aspect-[3/4] object-cover hover:scale-110 z-8 transition:transform"
-          src="../public/images/juniors/redkid.webp"
+          src="/images/juniors/redkid.webp"
           alt="Basics Juniors"
         />
       </div>
 
       <div class="relative w-full min-w-0">
         <a
-          href="skirtfrock.html"
+          href="#shop"
           class="z-10 absolute bottom-[10px] left-[10px] text-white font-semibold drop-shadow-md hover:text-[#263B39]"
         >
           Skirt Frock
         </a>
         <img
           class="block w-full aspect-[3/4] object-cover hover:scale-110 z-8 transition:transform"
-          src="../public/images/juniors/bluekis.webp"
+          src="/images/juniors/bluekis.webp"
           alt="Skirt Frock Juniors"
         />
       </div>
 
       <div class="relative w-full min-w-0">
         <a
-          href="easypeasy.html"
+          href="#shop"
           class="z-10 absolute bottom-[10px] left-[10px] text-white font-semibold drop-shadow-md hover:text-[#263B39]"
         >
           Easy Peasy
         </a>
         <img
           class="block w-full aspect-[3/4] object-cover hover:scale-110 z-8 transition:transform"
-          src="../public/images/juniors/yellkid.webp"
+          src="/images/juniors/yellkid.webp"
           alt="Easy Peasy Juniors"
         />
       </div>
 
       <div class="relative w-full min-w-0">
         <a
-          href="cutelily.html"
+          href="#shop"
           class="z-10 absolute bottom-[10px] left-[10px] text-white font-semibold drop-shadow-md hover:text-[#263B39]"
         >
           Cute Lily
         </a>
         <img
           class="block w-full aspect-[3/4] object-cover hover:scale-110 z-8 transition:transform"
-          src="../public/images/juniors/orangekid.webp"
+          src="/images/juniors/orangekid.webp"
           alt="Cute Lily Juniors"
         />
       </div>
     </section>
-
-    <div id="footer-placeholder"></div>
-    <script src="../public/js/components.js"></script>
-    <script src="../public/js/index.js"></script>
-  </body>
-</html>
+<%- include("partials/footer") %>

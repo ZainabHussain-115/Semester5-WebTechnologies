@@ -1,3 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= locals.title || "OsenFitters | Clothing Store" %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="m-0 font-[Helvetica,Arial,sans-serif] text-[#263B39] bg-[#F5C9DA]">
+    <div class="bg-[#263B39] text-white text-center p-[10px] text-[14px] tracking-[1px]">
+      ORDERS &amp; NEW COLLECTIONS — DISCOVER YOUR STYLE
+    </div>
+
+    <!-- On the home page the header sits on top of the big picture -->
+    <div class="relative <%= locals.home ? '' : 'min-h-[90px]' %>">
 <header class="absolute top-0 left-0 w-full z-20 text-[#263B39]">
   <div
     class="min-h-[80px] px-[4%] flex items-center justify-start gap-[20px] w-full z-1000"
@@ -44,39 +59,26 @@
 
       <nav class="p-5">
         <a
-          href="index.html#home"
+          href="/#home"
           class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Home</a
         >
         <a
-          href="index.html#collections"
+          href="/#collections"
           class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Collections</a
         >
         <a
-          href="index.html#collections"
+          href="/#collections"
           class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Men</a
         >
-        <a href="index.html#women" class="block border-b border-[#ddd3c5] py-5 text-lg"
+        <a href="/#women" class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Women</a
         >
-        <a href="index.html#juniors" class="block border-b border-[#ddd3c5] py-5 text-lg"
+        <a href="/#juniors" class="block border-b border-[#ddd3c5] py-5 text-lg"
           >Juniors</a
         >
-        <a
-          href="login.html"
-          class="block border-b border-[#ddd3c5] py-5 text-lg"
-        >
-          Login
-        </a>
-
-        <a
-          href="register.html"
-          class="block border-b border-[#ddd3c5] py-5 text-lg"
-        >
-          Register
-        </a>
       </nav>
 
       <p class="px-5 py-4 text-sm tracking-widest text-[#5D7455]">
@@ -85,7 +87,7 @@
     </div>
 
     <a
-      href="index.html"
+      href="/"
       class="no-underline text-[28px] font-bold tracking-[2px]"
     >
       OSENFITTERS
@@ -96,22 +98,22 @@
       aria-label="Main navigation"
     >
       <a
-        href="index.html#collections"
+        href="/#collections"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >MEN</a
       >
       <a
-        href="index.html#women"
+        href="/#women"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >WOMEN</a
       >
       <a
-        href="index.html#juniors"
+        href="/#juniors"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >JUNIORS</a
       >
       <a
-        href="index.html#collections"
+        href="/#collections"
         class="no-underline text-[14px] font-medium tracking-[1px] hover:underline"
         >CATEGORIES</a
       >
@@ -138,26 +140,7 @@
       </a>
 
       <a
-        href="login.html"
-        class="no-underline text-[22px]"
-        aria-label="Account"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          class="size-6"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      </a>
-
-      <a
-        href="cart.html"
+        href="/cart"
         class="no-underline text-[22px] relative"
         aria-label="Shopping bag"
       >
@@ -175,9 +158,16 @@
         <span
           id="cart-count"
           class="absolute -top-2 -right-3 bg-[#542047] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
-          >0</span
-        >
+          ><%= cartCount %></span>
       </a>
     </div>
   </div>
 </header>
+    </div>
+
+    <% flash.success.forEach((msg) => { %>
+      <p class="relative z-10 mx-4 my-2 rounded bg-green-100 text-green-800 text-center font-semibold p-3"><%= msg %></p>
+    <% }) %>
+    <% flash.error.forEach((msg) => { %>
+      <p class="relative z-10 mx-4 my-2 rounded bg-red-100 text-red-800 text-center font-semibold p-3"><%= msg %></p>
+    <% }) %>
