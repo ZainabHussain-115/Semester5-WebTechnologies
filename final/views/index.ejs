@@ -24,6 +24,23 @@
       </div>
     </section>
 
+    <h1 id="shop" class="text-center text-3xl font-bold mt-12 mb-6">SHOP</h1>
+    <% if (products.length === 0) { %>
+      <p class="text-center text-xl py-10">No products available</p>
+    <% } else { %>
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mx-3">
+        <% products.forEach((product) => { %>
+          <article class="flex flex-col">
+            <a href="/products/<%= product.id %>">
+              <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full aspect-[3/4] object-cover hover:scale-105 transition" />
+              <p><%= product.name %></p>
+              <p class="text-xs font-semibold text-[#544f56]"><%= product.category %></p>
+              <p class="font-bold">Rs. <%= product.price.toFixed(2) %></p>
+            </a>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
     <span id="collections"></span>
     <h1
       id="women"

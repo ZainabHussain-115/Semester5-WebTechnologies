@@ -1,8 +1,12 @@
-<%- include("partials/header", { title: "Product | OsenFitters" }) %>
+<%- include("partials/header", { title: product.name + " | OsenFitters" }) %>
 <article class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-  <img src="/images/picnicclub/shortcake.webp" alt="Short Cake" class="w-full h-[450px] md:h-[600px] object-cover rounded-lg" />
+  <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-[450px] md:h-[600px] object-cover rounded-lg" />
   <div class="flex flex-col items-start gap-5">
-    <h1 class="text-3xl md:text-4xl font-semibold">Short Cake</h1>
+    <p class="text-sm tracking-[3px] text-[#6c0d8c] uppercase"><%= product.category %></p>
+    <h1 class="text-3xl md:text-4xl font-semibold"><%= product.name %></h1>
+    <p class="text-2xl font-medium">Rs. <%= product.price.toFixed(2) %></p>
+    <p class="text-base leading-7 text-gray-600"><%= product.description %></p>
+    <p class="font-semibold"><%= product.stock > 0 ? "In stock" : "Out of stock" %></p>
   </div>
 </article>
 <%- include("partials/footer") %>

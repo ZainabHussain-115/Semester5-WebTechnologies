@@ -14,8 +14,21 @@ app.locals.flash = { success: [], error: [] };
 
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/", (req, res) => res.render("index"));
-app.get("/products/:id", (req, res) => res.render("product"));
+app.use("/", require("./routes/products"));
+
+// Unknown URL
+app.use((req, res) => {
+  res
+    .status(404)
+    .render("404", { title: "Page not found", message: "Page not found" });
+});
+
+// Error handler: four parameters, registered last
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (res.headersSent) return next(err);
+  res.status(500).render("500", { title: "Server error" });
+});
 
 mongoose
   .connect(process.env.MONGO_URI)
