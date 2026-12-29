@@ -14,6 +14,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 // Defaults, so the header can always be drawn (even on an error page)
 app.locals.cartCount = 0;
+app.locals.loggedIn = false;
 app.locals.flash = { success: [], error: [] };
 
 app.use(requestLogger); // first, so that it times every request
@@ -32,6 +33,8 @@ app.use(locals); // needs session and flash, so it comes after them
 
 app.use("/", require("./routes/products"));
 app.use("/cart", require("./routes/cart"));
+app.use("/", require("./routes/auth"));
+app.use("/checkout", require("./routes/checkout"));
 
 // Unknown URL
 app.use((req, res) => {
