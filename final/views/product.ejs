@@ -7,6 +7,11 @@
     <p class="text-2xl font-medium">Rs. <%= product.price.toFixed(2) %></p>
     <p class="text-base leading-7 text-gray-600"><%= product.description %></p>
     <p class="font-semibold"><%= product.stock > 0 ? "In stock" : "Out of stock" %></p>
+    <form action="/cart/add/<%= product.id %>" method="POST" class="flex flex-col items-start gap-4">
+      <label for="quantity" class="font-medium">Quantity</label>
+      <input id="quantity" type="number" name="quantity" value="1" min="1" class="border border-gray-400 rounded px-4 py-3 w-28 bg-white" />
+      <button type="submit" class="bg-[#263B39] text-white py-4 px-10 rounded-full hover:bg-[#6c0d8c] transition">ADD TO CART</button>
+    </form>
   </div>
 </article>
 <%- include("partials/footer") %>

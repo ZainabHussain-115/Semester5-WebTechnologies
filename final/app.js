@@ -2,6 +2,9 @@ require("dotenv").config();
 const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
+const session = require("express-session");
+const flash = require("connect-flash");
+const locals = require("./middleware/locals");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,8 +16,20 @@ app.locals.cartCount = 0;
 app.locals.flash = { success: [], error: [] };
 
 app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({ extended: false })); // reads HTML form data
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 1000 },
+  }),
+);
+app.use(flash());
+app.use(locals); // needs session and flash, so it comes after them
 
 app.use("/", require("./routes/products"));
+app.use("/cart", require("./routes/cart"));
 
 // Unknown URL
 app.use((req, res) => {
